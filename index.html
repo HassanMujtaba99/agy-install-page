@@ -152,8 +152,9 @@ const OS = {
   'chromebook':{label:'Chromebook', short:'Chromebook', fam:'cros'}
 };
 
-const HOST = location.host || 'this page';
-const URL0 = location.origin && location.origin !== 'null' ? location.origin + '/' : location.href;
+const DIR = location.pathname.replace(/[^/]*$/, '');
+const URL0 = location.origin && location.origin !== 'null' ? location.origin + DIR : location.href;
+const HOST = (location.host + DIR).replace(/\/$/, '') || 'this page';
 
 const STEPS = {
   mac: [
