@@ -105,14 +105,34 @@ footer p{margin:0 0 6px}
     <section class="card">
       <h2 id="stepsTitle">Steps</h2>
       <ol class="steps" id="steps"></ol>
-      <p class="done"><strong>You're done when</strong> Antigravity is open and you're signed in. Show it to a helper to get checked off.</p>
+    </section>
+
+    <section class="card" id="cloud">
+      <h2>Connect Google Cloud</h2>
+      <p class="meta" style="margin:0 0 6px">Needed for Gemini 4 Carbon and Argon. A setup script creates your project, connects your credits and turns on the API. It runs in your browser, on any laptop.</p>
+      <ol class="steps">
+        <li><div><b>Have your credits ready</b><span>Redeem the event credit code from the organisers first, or start the Google Cloud free trial. If you skip this, the script will wait while you do it.</span></div></li>
+        <li><div><b>Open the setup in Cloud Shell</b><span>Sign in with the Google account you'll use for Antigravity. If asked, tick "Trust repo" and click Confirm, then Authorize.</span>
+          <p style="margin:12px 0 0"><a class="btn" id="shellBtn" href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FHassanMujtaba99%2Fagy-install-page&amp;cloudshell_tutorial=cloud-setup.md&amp;show=terminal">Open in Cloud Shell</a></p></div></li>
+        <li><div><b>Run the script</b><span>Paste this in the terminal at the bottom and press Enter. At the end it shows your project ID.</span><div class="cmd"><pre>bash gcp-setup.sh</pre><button type="button" class="copy" data-copy="bash gcp-setup.sh">Copy command</button></div></div></li>
+        <li><div><b>Sign in to Antigravity with it</b><span>In the app: Use Business Account (or Other sign-in options → Use Business Account) → Continue with Google Cloud, same Google account → Billing model: Pay As You Go → paste your project ID → Region: Global.</span></div></li>
+        <li><div><b>Pick the model</b><span>Choose Gemini 4 Carbon or Gemini 4 Argon in the model menu under the prompt box.</span></div></li>
+      </ol>
+      <details><summary>Already have gcloud on your laptop?</summary><div>
+        <p class="meta" style="margin:0">Run this in your own terminal instead of Cloud Shell:</p>
+        <div id="gcloudCmd"></div>
+      </div></details>
+      <p class="done"><strong>You're done when</strong> Antigravity is signed in with Pay As You Go and Gemini 4 Carbon shows in the model menu. Show it to a helper to get checked off.</p>
     </section>
 
     <section class="card more">
       <h2>Stuck?</h2>
       <details open><summary id="troubleTitle">Common problems</summary><div id="trouble"></div></details>
       <details><summary>Signing in</summary><div>
-        <div class="fix"><b>Use a personal Google account (Gmail).</b><span>School and work accounts are often blocked by their admins. If sign-in fails with one, switch to a personal account.</span></div>
+        <div class="fix"><b>Use the same Google account everywhere.</b><span>The account you use in Cloud Shell must be the one you sign in to Antigravity with. A personal Gmail account is safest; school and work accounts are often blocked from creating projects.</span></div>
+        <div class="fix"><b>"Permission aiplatform.endpoints.predict denied"</b><span>Billing or the API isn't on yet. Run the script again with your project ID: PROJECT_ID=your-project-id bash gcp-setup.sh</span></div>
+        <div class="fix"><b>"Model is not supported in the selected location"</b><span>Sign out of Antigravity and sign in again with Region: Global.</span></div>
+        <div class="fix"><b>The script says it couldn't create a project or link billing</b><span>New accounts can only have a few projects with billing. Unlink an old project at console.cloud.google.com/billing, or ask a helper.</span></div>
         <div class="fix"><b>The browser opens but nothing happens.</b><span>Finish the sign-in in the browser tab, then switch back to the Antigravity window. If it still waits, close and reopen Antigravity.</span></div>
       </div></details>
       <details id="termBox"><summary>Prefer the terminal?</summary><div id="term"></div></details>
@@ -162,20 +182,20 @@ const STEPS = {
     ['Open the .dmg file', 'Click it in Downloads (or in the browser\'s download list). A window opens.'],
     ['Drag Antigravity into Applications', 'Drag the Antigravity icon onto the Applications folder in that window. Don\'t run it from the .dmg window.'],
     ['Open Antigravity', 'Open Applications (Finder → Applications, or press Cmd + Space and type Antigravity). If macOS asks "Are you sure you want to open it?", click Open.'],
-    ['Sign in', 'Click Sign in and finish in the browser with your personal Google account.']
+    ['Connect Google Cloud and sign in', 'Leave the app open and follow "Connect Google Cloud" below.']
   ],
   win: [
     ['Download the installer', 'Use the orange button. It saves the .exe to your Downloads folder.'],
     ['Run the installer', 'Open it from Downloads. If a blue "Windows protected your PC" box appears, click More info, then Run anyway.'],
     ['Follow the installer', 'Accept the defaults. If it asks whether to keep both versions or replace an existing one, choose Replace.'],
     ['Open Antigravity', 'It may open by itself. If not, press the Windows key, type Antigravity and press Enter.'],
-    ['Sign in', 'Click Sign in and finish in the browser with your personal Google account.']
+    ['Connect Google Cloud and sign in', 'Leave the app open and follow "Connect Google Cloud" below.']
   ],
   linux: [
     ['Open a terminal', 'Usually Ctrl + Alt + T.'],
     ['Paste the install command', 'Copy the command below, paste it in the terminal and press Enter. It downloads about 200 MB and needs no password.'],
     ['Open Antigravity', 'Find Antigravity in your app menu, or run ~/.local/bin/antigravity-app'],
-    ['Sign in', 'Click Sign in and finish in the browser with your personal Google account.']
+    ['Connect Google Cloud and sign in', 'Leave the app open and follow "Connect Google Cloud" below.']
   ],
   cros: [
     ['Check for Google Play', 'Open the Launcher and look for the Play Store.'],
@@ -327,7 +347,8 @@ window.addEventListener('hashchange', () => choose(location.hash.slice(1), false
 /* boot */
 $('sideLink').textContent = HOST;
 $('phoneLink').textContent = HOST;
-$('verLine').textContent = 'Antigravity version on this page: ' + VER + '.';
+$('gcloudCmd').innerHTML = copyBtn(`curl -fsSL ${URL0}gcp-setup.sh -o gcp-setup.sh && bash gcp-setup.sh`);
+$('verLine').textContent ='Antigravity version on this page: ' + VER + '.';
 try {
   const q = qrcode(0, 'M'); q.addData(URL0); q.make();
   $('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 2, scalable: true});
