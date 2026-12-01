@@ -109,20 +109,25 @@ footer p{margin:0 0 6px}
 
     <section class="card" id="cloud">
       <h2>Connect Google Cloud</h2>
-      <p class="meta" style="margin:0 0 6px">Needed for Gemini 4 Carbon and Argon. A setup script creates your project, connects your credits and turns on the API. It runs in your browser, on any laptop.</p>
+      <p class="meta" style="margin:0 0 6px">So Antigravity uses your event credits instead of your personal Gmail quota. A setup script creates your project, connects your credits and turns on the Agent Platform API. It runs in your browser, on any laptop.</p>
       <ol class="steps">
-        <li><div><b>Have your credits ready</b><span>Redeem the event credit code from the organisers first, or start the Google Cloud free trial. If you skip this, the script will wait while you do it.</span></div></li>
+        <li><div><b>Claim your credits</b><span>Open <span id="claimLink">the credit claim link from the organisers</span>, sign in with your personal Gmail, click Claim and finish the phone verification. This creates a billing account with your credits.</span></div></li>
         <li><div><b>Open the setup in Cloud Shell</b><span>Sign in with the Google account you'll use for Antigravity. If asked, tick "Trust repo" and click Confirm, then Authorize.</span>
           <p style="margin:12px 0 0"><a class="btn" id="shellBtn" href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FHassanMujtaba99%2Fagy-install-page&amp;cloudshell_tutorial=cloud-setup.md&amp;show=terminal">Open in Cloud Shell</a></p></div></li>
         <li><div><b>Run the script</b><span>Paste this in the terminal at the bottom and press Enter. At the end it shows your project ID.</span><div class="cmd"><pre>bash gcp-setup.sh</pre><button type="button" class="copy" data-copy="bash gcp-setup.sh">Copy command</button></div></div></li>
-        <li><div><b>Sign in to Antigravity with it</b><span>In the app: Use Business Account (or Other sign-in options → Use Business Account) → Continue with Google Cloud, same Google account → Billing model: Pay As You Go → paste your project ID → Region: Global.</span></div></li>
-        <li><div><b>Pick the model</b><span>Choose Gemini 4 Carbon or Gemini 4 Argon in the model menu under the prompt box.</span></div></li>
+        <li><div><b>Sign in to Antigravity with it</b><span>In the app: Use business account (or Other sign-in options first) → Continue with Google Cloud, same Gmail → enter your project ID → Use Agent Platform instead → Next. On the CLI: run agy → Use a Google Cloud project → same steps.</span></div></li>
+        <li><div><b>Pick a model</b><span>Gemini 3.8 Flash makes your credits last longest. Bigger models like Gemini 4 Carbon use them up faster.</span></div></li>
       </ol>
+      <details><summary>Prefer to do it by hand?</summary><div>
+        <div class="fix"><b>1. Create a project</b><span>At <a href="https://console.cloud.google.com/projectcreate">console.cloud.google.com/projectcreate</a>, choose the billing account from your claimed credits. Note the project ID.</span></div>
+        <div class="fix"><b>2. Turn on the Agent Platform API</b><span>Open <a href="https://console.cloud.google.com/apis/library/aiplatform.googleapis.com">the API page</a>, check your project is selected at the top, and click Enable.</span></div>
+        <div class="fix"><b>3. Sign in</b><span>Same as step 4 above.</span></div>
+      </div></details>
       <details><summary>Already have gcloud on your laptop?</summary><div>
         <p class="meta" style="margin:0">Run this in your own terminal instead of Cloud Shell:</p>
         <div id="gcloudCmd"></div>
       </div></details>
-      <p class="done"><strong>You're done when</strong> Antigravity is signed in with Pay As You Go and Gemini 4 Carbon shows in the model menu. Show it to a helper to get checked off.</p>
+      <p class="done"><strong>You're done when</strong> Antigravity shows the Agent Platform plan and answers a first prompt. Show it to a helper to get checked off.</p>
     </section>
 
     <section class="card more">
@@ -131,7 +136,7 @@ footer p{margin:0 0 6px}
       <details><summary>Signing in</summary><div>
         <div class="fix"><b>Use the same Google account everywhere.</b><span>The account you use in Cloud Shell must be the one you sign in to Antigravity with. A personal Gmail account is safest; school and work accounts are often blocked from creating projects.</span></div>
         <div class="fix"><b>"Permission aiplatform.endpoints.predict denied"</b><span>Billing or the API isn't on yet. Run the script again with your project ID: PROJECT_ID=your-project-id bash gcp-setup.sh</span></div>
-        <div class="fix"><b>"Model is not supported in the selected location"</b><span>Sign out of Antigravity and sign in again with Region: Global.</span></div>
+        <div class="fix"><b>"Model is not supported in the selected location"</b><span>Pick another model, or sign out and sign in again choosing Global if asked for a region.</span></div>
         <div class="fix"><b>The script says it couldn't create a project or link billing</b><span>New accounts can only have a few projects with billing. Unlink an old project at console.cloud.google.com/billing, or ask a helper.</span></div>
         <div class="fix"><b>The browser opens but nothing happens.</b><span>Finish the sign-in in the browser tab, then switch back to the Antigravity window. If it still waits, close and reopen Antigravity.</span></div>
       </div></details>
@@ -158,6 +163,8 @@ footer p{margin:0 0 6px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
+/* ---- Event credit claim link (paste it between the quotes) ---- */
+const CLAIM_URL = '';
 /* ---- Update these when Google ships a new version ---- */
 const VER = '2.37.0';
 const BASE = 'https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/';
@@ -347,6 +354,7 @@ window.addEventListener('hashchange', () => choose(location.hash.slice(1), false
 /* boot */
 $('sideLink').textContent = HOST;
 $('phoneLink').textContent = HOST;
+if (CLAIM_URL) $('claimLink').innerHTML = `<a href="${esc(CLAIM_URL)}">the event credit claim link</a>`;
 $('gcloudCmd').innerHTML = copyBtn(`curl -fsSL ${URL0}gcp-setup.sh -o gcp-setup.sh && bash gcp-setup.sh`);
 $('verLine').textContent ='Antigravity version on this page: ' + VER + '.';
 try {

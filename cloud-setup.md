@@ -1,6 +1,6 @@
 # Set up Google Cloud for Antigravity
 
-This takes about 2 minutes. It creates a Google Cloud project, connects your credits to it, and turns on the API that Gemini 4 Carbon and Argon need.
+This takes about 2 minutes. It creates a Google Cloud project, connects your event credits to it, and turns on the Agent Platform API, so Antigravity uses your credits instead of your personal Gmail quota.
 
 ## Run the setup
 
@@ -12,7 +12,7 @@ bash gcp-setup.sh
 
 If Cloud Shell asks you to **Authorize**, click **Authorize**.
 
-If the script says you don't have a billing account yet, redeem the event credit code from the organisers in a new tab (or start the free trial), then press Enter in the terminal.
+If the script says you haven't claimed your credits yet, open the claim link from the organisers in a new tab, click **Claim** and finish the phone verification, then press Enter in the terminal. Use the same Gmail account as here.
 
 ## Copy your project ID
 
@@ -22,10 +22,11 @@ At the end you'll see a box with your **project ID**, like `agy-1202-k3x9p2`. Wr
 
 In the Antigravity app:
 
-1. Choose **Use Business Account** (if you signed in before, choose **Other sign-in options** first).
-2. Choose **Continue with Google Cloud** and sign in with the **same Google account** you're using here.
-3. Billing model: **Pay As You Go**.
-4. Project: paste your project ID.
-5. Region: **Global**.
+1. Click **Use business account** (if you signed in before, choose **Other sign-in options** first).
+2. Click **Continue with Google Cloud** and sign in with the **same Gmail account** you're using here.
+3. Enter your project ID.
+4. No Gemini Enterprise licence? Click **Use Agent Platform instead**, then **Next**.
 
-Now pick **Gemini 4 Carbon** or **Gemini 4 Argon** in the model menu. You're done.
+That's it. The API is already on, so you won't hit the "API not enabled" error. Pick **Gemini 3.8 Flash** to make your credits last longest.
+
+**Using the Antigravity CLI?** Run `agy`, choose **Use a Google Cloud project**, sign in with the same account, enter your project ID and continue with the **Agent Platform** plan.

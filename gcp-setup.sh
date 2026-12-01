@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Sets up a Google Cloud project for Antigravity "Pay As You Go":
+# Sets up a Google Cloud project for Antigravity on the Agent Platform (pay-as-you-go) plan,
+# using the Google Cloud credits claimed at a GDG / community event:
 #   1. picks (or waits for) a billing account with credits
 #   2. creates a new project
 #   3. links billing to it
-#   4. enables the Gemini Enterprise API (aiplatform.googleapis.com)
+#   4. enables the Agent Platform API (aiplatform.googleapis.com)
 # Then prints the project ID to paste into Antigravity.
 # Unofficial helper made for an event; not affiliated with Google.
 #
@@ -12,7 +13,7 @@
 set -uo pipefail
 
 API="aiplatform.googleapis.com"
-FREE_TRIAL_URL="https://console.cloud.google.com/freetrial"
+CLAIM_URL="${CLAIM_URL:-}"   # optional: the event credit claim link
 BILLING_URL="https://console.cloud.google.com/billing"
 
 say()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
@@ -39,10 +40,11 @@ BA="${BILLING_ACCOUNT:-}"
 if [ -z "$BA" ]; then
   pick_billing
   while [ "${#BAS[@]}" -eq 0 ]; do
-    say "You don't have a billing account with credits yet."
-    echo "Do ONE of these in a browser tab, then come back here:"
-    echo "  - Redeem the event credit code from the organisers (they'll give you the link), or"
-    echo "  - Start the Google Cloud free trial: $FREE_TRIAL_URL"
+    say "You haven't claimed your event credits yet."
+    echo "In a new browser tab, signed in as $ACCOUNT:"
+    echo "  1. Open the credit claim link from the organisers${CLAIM_URL:+: $CLAIM_URL}"
+    echo "  2. Click Claim and finish the phone verification"
+    echo "Claiming creates a new billing account with your credits. Then come back here."
     ask "Press Enter once that's done (or Ctrl+C to stop)... " >/dev/null
     pick_billing
   done
@@ -50,7 +52,7 @@ if [ -z "$BA" ]; then
     BA="${BAS[0]%%$'\t'*}"
     say "Using billing account: ${BAS[0]#*$'\t'} ($BA)"
   else
-    say "You have more than one billing account. Which one has your event credits?"
+    say "You have more than one billing account. Which one has your event credits? (Usually the newest, created when you claimed them.)"
     for i in "${!BAS[@]}"; do printf '  %d) %s (%s)\n' "$((i+1))" "${BAS[$i]#*$'\t'}" "${BAS[$i]%%$'\t'*}"; done
     while :; do
       n="$(ask "Type a number: ")"
@@ -78,7 +80,7 @@ if ! gcloud billing projects link "$PID" --billing-account="$BA" --quiet; then
 fi
 
 # --- 5. Enable the API ------------------------------------------------------
-say "Turning on the Gemini Enterprise API (takes up to a minute)..."
+say "Turning on the Agent Platform API (takes up to a minute)..."
 ok=""
 for try in 1 2 3; do
   if gcloud services enable "$API" --project="$PID" --quiet; then ok=1; break; fi
@@ -97,12 +99,16 @@ cat <<EOF
       $PID
 
   Now in the Antigravity app:
-    1. Choose "Use Business Account"
+    1. Click "Use business account"
        (if you signed in before: "Other sign-in options" first)
     2. "Continue with Google Cloud" and sign in as $ACCOUNT
-    3. Billing model: Pay As You Go
-    4. Project: $PID
-    5. Region: Global
-  Then pick Gemini 4 Carbon or Argon in the model menu.
+    3. Enter the project ID: $PID
+    4. No Gemini Enterprise licence? Click "Use Agent Platform instead", then Next
+       (if asked for a region, pick Global)
+  The Agent Platform API is already on, so you won't see the "API not enabled" error.
+  Tip: Gemini 3.8 Flash makes your credits last longest.
+
+  Using the Antigravity CLI instead? Run agy, choose "Use a Google Cloud project",
+  sign in as $ACCOUNT, enter $PID and continue with the Agent Platform plan.
 =====================================================================
 EOF
