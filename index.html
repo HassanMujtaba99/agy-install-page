@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Install Antigravity 2.0</title>
+<meta name="description" content="Step-by-step help installing the Antigravity 2.0 desktop app on Mac, Windows, Linux and Chromebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday help desk, calm and fast
+   IDEA a printed help-desk card: your machine on top, one button, numbered steps
+   PICTURE the detected-laptop card with the big download button
+   COLOUR aluminium ground, black ink, orange pointer
+   TYPE Geist 700 + Geist
+   LAYOUT laptop: title + card left, QR follow-along card right; phone: link to type, laptop picker, steps */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#f1f2f4);--mute:light-dark(#55595f,#a3a8b0);--line:light-dark(#cfd2d6,#30333a);--acc:#ff4f00;--acc-ink:#fff;--soft:light-dark(#fff1ea,#2a1a12);--ok:light-dark(#0b7a3e,#5fd394)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:clamp(24px,4vw,48px) 8px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.lede{margin:0;color:var(--mute);max-width:60ch}
+.grid{display:grid;gap:20px;padding-block:20px 40px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.side{position:sticky;top:20px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.detect{font-size:15px;color:var(--mute);margin:0 0 4px}
+.machine{font-size:clamp(24px,3.4vw,32px);font-weight:700;letter-spacing:-.015em;line-height:1.15;margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-ink);font:600 18px/1 Geist,system-ui,sans-serif;padding:16px 22px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;min-height:52px}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn small{font-weight:500;opacity:.85;font-size:14px}
+.meta{font-size:14px;color:var(--mute);margin:10px 0 0}
+.picker{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.picker p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:500 15px/1 Geist,system-ui,sans-serif;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:24px;letter-spacing:-.01em;line-height:1.2;margin:0 0 14px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:700;display:grid;place-items:center}
+ol.steps b{display:block;font-size:17px;margin-bottom:2px}
+ol.steps span{color:var(--mute)}
+.done{margin-top:6px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:15px}
+.done strong{color:var(--ink)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details>div{padding-top:10px}
+.fix{display:grid;gap:4px;padding:10px 0}
+.fix b{font-weight:600}.fix span{color:var(--mute)}
+code,pre{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+pre{background:light-dark(#f3f4f6,#111214);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0 0;overflow-x:auto;white-space:pre}
+.cmd{position:relative}
+.copy{font:500 13px/1 Geist,system-ui,sans-serif;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:8px;min-height:36px}
+.side h2{font-size:20px}
+.qr{background:#fff;border-radius:10px;padding:10px;width:100%;max-width:240px;aspect-ratio:1;margin:4px auto 12px}
+.qr svg{display:block;width:100%;height:100%}
+.link{font:600 clamp(18px,2.4vw,22px)/1.25 Geist,system-ui,sans-serif;overflow-wrap:anywhere;margin:0}
+.side p{font-size:15px;color:var(--mute);margin:0 0 8px}
+.phonebar{background:var(--ink);color:var(--bg)}
+.phonebar .wrap{padding-block:18px}
+.phonebar p{margin:0;font-size:15px;opacity:.8}
+.phonebar .link{color:var(--bg);font-size:24px;margin:4px 0 8px}
+.phonebar .copy{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.more{padding-bottom:48px}
+footer{font-size:14px;color:var(--mute);padding-block:20px 40px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+</head>
+<body>
+
+<div class="phonebar" id="phonebar" hidden>
+  <div class="wrap">
+    <p>You're on your phone. On your laptop, open:</p>
+    <p class="link" id="phoneLink"></p>
+    <button class="copy" id="phoneCopy" type="button">Copy link</button>
+    <p style="margin-top:8px">Or send it to your laptop with AirDrop, Quick Share or a message to yourself. Keep this page open to follow the steps.</p>
+  </div>
+</div>
+
+<header class="wrap">
+  <h1>Install Antigravity 2.0</h1>
+  <p class="lede">About 5 minutes. You'll download one file from Google (160–240 MB), install it, and sign in with a Google account.</p>
+</header>
+
+<main class="wrap grid">
+  <div style="display:grid;gap:20px">
+    <section class="card" id="main" aria-live="polite">
+      <p class="detect" id="detectLine">Looks like you're on</p>
+      <p class="machine" id="machine">…</p>
+      <div id="dlArea"></div>
+      <div class="picker">
+        <p id="pickerLabel">Not right? Pick your laptop:</p>
+        <div class="opts" id="opts" role="group" aria-label="Choose your laptop"></div>
+        <p class="note" id="archHelp"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="stepsTitle">Steps</h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="done"><strong>You're done when</strong> Antigravity is open and you're signed in. Show it to a helper to get checked off.</p>
+    </section>
+
+    <section class="card more">
+      <h2>Stuck?</h2>
+      <details open><summary id="troubleTitle">Common problems</summary><div id="trouble"></div></details>
+      <details><summary>Signing in</summary><div>
+        <div class="fix"><b>Use a personal Google account (Gmail).</b><span>School and work accounts are often blocked by their admins. If sign-in fails with one, switch to a personal account.</span></div>
+        <div class="fix"><b>The browser opens but nothing happens.</b><span>Finish the sign-in in the browser tab, then switch back to the Antigravity window. If it still waits, close and reopen Antigravity.</span></div>
+      </div></details>
+      <details id="termBox"><summary>Prefer the terminal?</summary><div id="term"></div></details>
+      <details><summary>Still stuck</summary><div>
+        <div class="fix"><b>Find a helper.</b><span>Look for the help desk for your laptop type. Have this page open on your phone so they can see which step you're on.</span></div>
+      </div></details>
+    </section>
+  </div>
+
+  <aside class="side card" id="side">
+    <h2>Follow along on your phone</h2>
+    <div class="qr" id="qr" role="img" aria-label="QR code for this page"></div>
+    <p>Scan to keep these steps on your phone while you install on your laptop. Or open:</p>
+    <p class="link" id="sideLink"></p>
+  </aside>
+</main>
+
+<footer class="wrap">
+  <p>An unofficial install guide made for this event, not affiliated with Google. The download buttons go straight to Google's own files, the same ones on <a href="https://antigravity.google/download">antigravity.google/download</a>.</p>
+  <p id="verLine"></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+/* ---- Update these when Google ships a new version ---- */
+const VER = '2.37.0';
+const BASE = 'https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/';
+
+const OS = {
+  'mac-arm':  {label:'Mac with Apple Silicon (M1–M5)', short:'Mac · Apple Silicon', file:'darwin-arm/Antigravity.dmg', size:'231 MB', fam:'mac'},
+  'mac-intel':{label:'Mac with Intel chip', short:'Mac · Intel', file:'darwin-x64/Antigravity.dmg', size:'241 MB', fam:'mac'},
+  'win-x64':  {label:'Windows (most PCs)', short:'Windows · x64', file:'windows-x64/Antigravity-x64.exe', size:'164 MB', fam:'win'},
+  'win-arm':  {label:'Windows on ARM (Snapdragon)', short:'Windows · ARM', file:'windows-arm/Antigravity-arm64.exe', size:'155 MB', fam:'win'},
+  'linux-x64':{label:'Linux (Intel/AMD)', short:'Linux · x64', file:'linux-x64/Antigravity.tar.gz', size:'204 MB', fam:'linux'},
+  'linux-arm':{label:'Linux on ARM', short:'Linux · ARM', file:'linux-arm/Antigravity.tar.gz', size:'197 MB', fam:'linux'},
+  'chromebook':{label:'Chromebook', short:'Chromebook', fam:'cros'}
+};
+
+const HOST = location.host || 'this page';
+const URL0 = location.origin && location.origin !== 'null' ? location.origin + '/' : location.href;
+
+const STEPS = {
+  mac: [
+    ['Download the installer', 'Use the orange button. It saves Antigravity.dmg to your Downloads folder.'],
+    ['Open the .dmg file', 'Click it in Downloads (or in the browser\'s download list). A window opens.'],
+    ['Drag Antigravity into Applications', 'Drag the Antigravity icon onto the Applications folder in that window. Don\'t run it from the .dmg window.'],
+    ['Open Antigravity', 'Open Applications (Finder → Applications, or press Cmd + Space and type Antigravity). If macOS asks "Are you sure you want to open it?", click Open.'],
+    ['Sign in', 'Click Sign in and finish in the browser with your personal Google account.']
+  ],
+  win: [
+    ['Download the installer', 'Use the orange button. It saves the .exe to your Downloads folder.'],
+    ['Run the installer', 'Open it from Downloads. If a blue "Windows protected your PC" box appears, click More info, then Run anyway.'],
+    ['Follow the installer', 'Accept the defaults. If it asks whether to keep both versions or replace an existing one, choose Replace.'],
+    ['Open Antigravity', 'It may open by itself. If not, press the Windows key, type Antigravity and press Enter.'],
+    ['Sign in', 'Click Sign in and finish in the browser with your personal Google account.']
+  ],
+  linux: [
+    ['Open a terminal', 'Usually Ctrl + Alt + T.'],
+    ['Paste the install command', 'Copy the command below, paste it in the terminal and press Enter. It downloads about 200 MB and needs no password.'],
+    ['Open Antigravity', 'Find Antigravity in your app menu, or run ~/.local/bin/antigravity-app'],
+    ['Sign in', 'Click Sign in and finish in the browser with your personal Google account.']
+  ],
+  cros: [
+    ['Check for Google Play', 'Open the Launcher and look for the Play Store.'],
+    ['Install from Play', 'In the Play Store, search for Antigravity and tap Install. On newer Googlebooks it may already be installed.'],
+    ['Open and sign in', 'Open Antigravity from the Launcher and sign in with your personal Google account.'],
+    ['No Play Store or not found?', 'Go to the help desk. A helper will pair you with someone or find you a loaner laptop.']
+  ]
+};
+
+const TROUBLE = {
+  mac: [
+    ['"Antigravity can\'t be opened"', 'Open System Settings → Privacy & Security, scroll down and click Open Anyway, then open Antigravity again.'],
+    ['It opens, then disappears after a restart', 'You probably ran it from the .dmg window. Drag it into Applications and open it from there.'],
+    ['"This version requires macOS 13"', 'Antigravity needs macOS 13 (Ventura) or newer. Update in System Settings → General → Software Update, or ask a helper.'],
+    ['Not enough space', 'Free up about 1 GB: empty the Trash and delete large files in Downloads.']
+  ],
+  win: [
+    ['"Windows protected your PC"', 'Click More info, then Run anyway. The file comes from Google\'s servers.'],
+    ['It asks for an admin password you don\'t have', 'This is common on work laptops. Ask a helper, or use a different laptop.'],
+    ['"You can only install apps from the Microsoft Store"', 'The laptop is in S mode. A helper can show you how to switch out of it (free, but permanent), or find you a loaner.'],
+    ['Wrong installer (ARM vs x64)', 'Check Settings → System → About → System type. "ARM-based processor" needs the ARM download; anything else needs x64.']
+  ],
+  linux: [
+    ['"glibc" or "GLIBC_2.28 not found"', 'Your distribution is too old. Antigravity needs Ubuntu 20+, Debian 10+, Fedora 36+ or RHEL 8+.'],
+    ['It won\'t start, with a "sandbox" error', 'Some newer distributions (for example Ubuntu 24.04) restrict app sandboxes. Ask a helper.'],
+    ['"curl: command not found"', 'Install curl first: sudo apt install curl (Ubuntu/Debian) or sudo dnf install curl (Fedora).'],
+    ['Prefer to do it by hand?', 'Download the .tar.gz with the button, extract it (tar -xzf Antigravity.tar.gz) and run ./antigravity in the extracted folder.']
+  ],
+  cros: [
+    ['No Play Store', 'Some school or older Chromebooks don\'t have Google Play. Go to the help desk.'],
+    ['Comfortable with Linux on your Chromebook?', 'If the Linux development environment is turned on, you can use the Linux steps instead. Pick Linux above.']
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linuxCmd = `curl -fsSL ${URL0}install-linux.sh | bash`;
+
+const ua = navigator.userAgent || '';
+const uad = navigator.userAgentData;
+const isPhone = (uad && uad.mobile) || /Android|iPhone|iPod|Mobile/i.test(ua) && !/CrOS/.test(ua) || (/iPad/.test(ua)) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && !matchMedia('(pointer:fine)').matches);
+
+function guessBase(){
+  if (/CrOS/.test(ua)) return 'chromebook';
+  if (/Windows/.test(ua)) return /ARM|aarch64/i.test(ua) ? 'win-arm' : 'win-x64';
+  if (/Mac OS X|Macintosh/.test(ua)) return macArch();
+  if (/Linux/.test(ua)) return /aarch64|arm64|armv8/i.test(ua) ? 'linux-arm' : 'linux-x64';
+  return 'win-x64';
+}
+function macArch(){
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    const r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    if (/Intel|AMD|Radeon|NVIDIA/i.test(r) && !/Apple/.test(r)) return 'mac-intel';
+  } catch (e) {}
+  return 'mac-arm';
+}
+
+let current = null;
+let detected = null;
+
+function renderOpts(){
+  $('opts').innerHTML = Object.entries(OS).map(([k,o]) =>
+    `<button type="button" class="opt" data-k="${k}" aria-pressed="${k===current}">${esc(o.short)}</button>`).join('');
+}
+
+function copyBtn(text, label){
+  return `<div class="cmd"><pre>${esc(text)}</pre><button type="button" class="copy" data-copy="${esc(text)}">${esc(label||'Copy')}</button></div>`;
+}
+
+function render(){
+  const o = OS[current];
+  const fam = o.fam;
+  if (isPhone) {
+    $('detectLine').textContent = 'Installing on';
+    $('pickerLabel').textContent = 'Which laptop are you installing on?';
+  } else {
+    $('detectLine').textContent = current === detected ? 'Looks like you\'re on' : 'You picked';
+  }
+  $('machine').textContent = o.label;
+
+  let dl = '';
+  if (o.file) {
+    if (fam === 'linux') {
+      dl = `<p style="margin:0 0 6px">Paste this in a terminal on your laptop:</p>${copyBtn(linuxCmd,'Copy command')}
+            <p class="meta">Or <a href="${BASE + o.file}">download the .tar.gz yourself</a> (${o.size}).</p>`;
+    } else if (isPhone) {
+      dl = `<p class="meta" style="margin-top:0">Download it on your laptop, not your phone: open <b>${esc(HOST)}</b> there and press the orange button.</p>`;
+    } else {
+      dl = `<a class="btn" href="${BASE + o.file}">Download Antigravity <small>${o.size}</small></a>
+            <p class="meta">Version ${VER}, straight from Google's servers.</p>`;
+    }
+  } else {
+    dl = `<p class="meta" style="margin-top:0">There's no download for Chromebooks. Follow the steps below.</p>`;
+  }
+  $('dlArea').innerHTML = dl;
+
+  $('archHelp').textContent =
+    fam === 'mac' ? 'Not sure which Mac? Apple menu → About This Mac. "Chip: Apple M…" is Apple Silicon. "Processor: Intel" is Intel.'
+    : fam === 'win' ? 'Not sure? Settings → System → About → System type. If it says "ARM-based processor", pick Windows · ARM.'
+    : fam === 'linux' ? 'The install command picks x64 or ARM for you.' : '';
+
+  $('stepsTitle').textContent = 'Steps for ' + o.short;
+  $('steps').innerHTML = STEPS[fam].map(([b,s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('');
+  if (fam === 'linux') $('steps').children[1].firstElementChild.insertAdjacentHTML('beforeend', copyBtn(linuxCmd,'Copy command'));
+
+  $('troubleTitle').textContent = 'Common problems on ' + o.short;
+  $('trouble').innerHTML = TROUBLE[fam].map(([b,s]) => `<div class="fix"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  const term = {
+    mac: ['With Homebrew (community package, may be one version behind):', 'brew install --cask antigravity'],
+    win: ['With winget (community package, may be one version behind):', 'winget install -e --id Google.Antigravity'],
+    linux: ['This is the same command as above:', linuxCmd]
+  }[fam];
+  $('termBox').hidden = !term;
+  if (term) $('term').innerHTML = `<p class="meta" style="margin:0">${esc(term[0])}</p>${copyBtn(term[1])}`;
+
+  renderOpts();
+}
+
+function choose(k, push){
+  if (!OS[k]) return;
+  current = k;
+  render();
+  if (push) { try { history.replaceState(null, '', '#' + k); } catch (e) {} }
+}
+
+document.addEventListener('click', async e => {
+  const opt = e.target.closest('.opt');
+  if (opt) { choose(opt.dataset.k, true); return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const old = c.textContent;
+    try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'Copied'; }
+    catch (err) { c.textContent = 'Select and copy it'; }
+    setTimeout(() => { c.textContent = old; }, 1800);
+  }
+});
+
+$('phoneCopy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(URL0); e.target.textContent = 'Copied'; }
+  catch (err) { e.target.textContent = 'Select and copy it'; }
+  setTimeout(() => { e.target.textContent = 'Copy link'; }, 1800);
+});
+
+window.addEventListener('hashchange', () => choose(location.hash.slice(1), false));
+
+/* boot */
+$('sideLink').textContent = HOST;
+$('phoneLink').textContent = HOST;
+$('verLine').textContent = 'Antigravity version on this page: ' + VER + '.';
+try {
+  const q = qrcode(0, 'M'); q.addData(URL0); q.make();
+  $('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 2, scalable: true});
+} catch (e) { $('qr').hidden = true; }
+
+if (isPhone) { $('phonebar').hidden = false; $('side').hidden = true; }
+
+detected = isPhone ? 'mac-arm' : guessBase();
+const fromHash = location.hash.slice(1);
+choose(OS[fromHash] ? fromHash : detected, false);
+
+/* Chromium can tell Windows-on-ARM and Mac CPU for sure */
+if (!isPhone && uad && uad.getHighEntropyValues) {
+  uad.getHighEntropyValues(['architecture','platform']).then(v => {
+    let k = detected;
+    if (v.platform === 'Windows') k = v.architecture === 'arm' ? 'win-arm' : 'win-x64';
+    else if (v.platform === 'macOS') k = v.architecture === 'arm' ? 'mac-arm' : 'mac-intel';
+    else if (v.platform === 'Linux') k = v.architecture === 'arm' ? 'linux-arm' : 'linux-x64';
+    if (k !== detected) { const follow = current === detected; detected = k; if (follow && !OS[fromHash]) choose(k, false); }
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
