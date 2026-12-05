@@ -12,7 +12,7 @@ bash gcp-setup.sh
 
 If Cloud Shell asks you to **Authorize**, click **Authorize**.
 
-If the script says you haven't claimed your credits yet, open the claim link from the organisers in a new tab, click **Claim** and finish the phone verification, then press Enter in the terminal. Use the same Gmail account as here.
+If the script says you haven't claimed your credits yet, open the claim link in a new tab ([claim credits](https://g.dev/credits/gdg-kolachi-road-to-devfest-buildathon-3); from 3 PM Pakistan time there's a second batch: [claim credits, batch 2](https://g.dev/credits/gdg-kolachi-road-devfest-buildathon-3-2)), click **Claim** and finish the phone verification, then press Enter in the terminal. Use the same Gmail account as here.
 
 The [GCP credits redeeming guide](https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic) shows every step with screenshots.
 

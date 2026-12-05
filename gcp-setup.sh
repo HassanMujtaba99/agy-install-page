@@ -13,7 +13,8 @@
 set -uo pipefail
 
 API="aiplatform.googleapis.com"
-CLAIM_URL="${CLAIM_URL:-}"   # optional: the event credit claim link
+CLAIM_FIRST="https://g.dev/credits/gdg-kolachi-road-to-devfest-buildathon-3"
+CLAIM_SECOND="https://g.dev/credits/gdg-kolachi-road-devfest-buildathon-3-2"   # opens 3 PM Pakistan time
 BILLING_URL="https://console.cloud.google.com/billing"
 
 say()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
@@ -42,7 +43,8 @@ if [ -z "$BA" ]; then
   while [ "${#BAS[@]}" -eq 0 ]; do
     say "You haven't claimed your event credits yet."
     echo "In a new browser tab, signed in as $ACCOUNT:"
-    echo "  1. Open the credit claim link from the organisers${CLAIM_URL:+: $CLAIM_URL}"
+    echo "  1. Open the claim link: $CLAIM_FIRST"
+    echo "     (if it has run out, from 3 PM Pakistan time try: $CLAIM_SECOND)"
     echo "  2. Click Claim and finish the phone verification"
     echo "Claiming creates a new billing account with your credits. Then come back here."
     echo "Step-by-step guide with screenshots: https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic"

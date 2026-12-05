@@ -111,7 +111,8 @@ footer p{margin:0 0 6px}
       <h2>Connect Google Cloud</h2>
       <p class="meta" style="margin:0 0 6px">So Antigravity uses your event credits instead of your personal Gmail quota. A setup script creates your project, connects your credits and turns on the Agent Platform API. It runs in your browser, on any laptop.</p>
       <ol class="steps">
-        <li><div><b>Claim your credits</b><span>Open <span id="claimLink">the credit claim link from the organisers</span>, sign in with your personal Gmail, click Claim and finish the phone verification. This creates a billing account with your credits.</span>
+        <li><div><b>Claim your credits</b><span>Open the claim link below, sign in with your personal Gmail, click Claim and finish the phone verification. This creates a billing account with your credits.</span>
+          <div id="claimBox" style="margin-top:12px"></div>
           <p class="meta" style="margin-top:8px"><a href="https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic">Open the GCP credits redeeming guide</a>, with screenshots of every step.</p></div></li>
         <li><div><b>Open the setup in Cloud Shell</b><span>Sign in with the Google account you'll use for Antigravity. If asked, tick "Trust repo" and click Confirm, then Authorize.</span>
           <p style="margin:12px 0 0"><a class="btn" id="shellBtn" href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FHassanMujtaba99%2Fagy-install-page&amp;cloudshell_tutorial=cloud-setup.md&amp;show=terminal">Open in Cloud Shell</a></p></div></li>
@@ -166,7 +167,9 @@ footer p{margin:0 0 6px}
 <script>
 {
 /* ---- Event credit claim link (paste it between the quotes) ---- */
-const CLAIM_URL = '';
+const CLAIM_FIRST = 'https://g.dev/credits/gdg-kolachi-road-to-devfest-buildathon-3';
+const CLAIM_SECOND = 'https://g.dev/credits/gdg-kolachi-road-devfest-buildathon-3-2';
+const CLAIM_SWITCH = Date.parse('2026-12-05T15:00:00+05:00'); /* second link opens 3 PM Pakistan time */
 /* ---- Update these when Google ships a new version ---- */
 const VER = '2.37.0';
 const BASE = 'https://storage.googleapis.com/antigravity-public/antigravity-hub/2.37.0-6712985268387840/';
@@ -356,7 +359,14 @@ window.addEventListener('hashchange', () => choose(location.hash.slice(1), false
 /* boot */
 $('sideLink').textContent = HOST;
 $('phoneLink').textContent = HOST;
-if (CLAIM_URL) $('claimLink').innerHTML = `<a href="${esc(CLAIM_URL)}">the event credit claim link</a>`;
+function renderClaim(){
+  const later = Date.now() >= CLAIM_SWITCH;
+  $('claimBox').innerHTML = later
+    ? `<a class="btn" href="${CLAIM_SECOND}">Claim credits</a><p class="meta">If it says the credits have run out, try <a href="${CLAIM_FIRST}">the first claim link</a>.</p>`
+    : `<a class="btn" href="${CLAIM_FIRST}">Claim credits</a><p class="meta">If it says the credits have run out, a second batch opens at 3 PM Pakistan time. This page switches to it automatically.</p>`;
+}
+renderClaim();
+{ const wait = CLAIM_SWITCH - Date.now(); if (wait > 0 && wait < 2147483647) setTimeout(renderClaim, wait + 1000); }
 $('gcloudCmd').innerHTML = copyBtn(`curl -fsSL ${URL0}gcp-setup.sh -o gcp-setup.sh && bash gcp-setup.sh`);
 $('verLine').textContent ='Antigravity version on this page: ' + VER + '.';
 try {
