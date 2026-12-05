@@ -111,7 +111,8 @@ footer p{margin:0 0 6px}
       <h2>Connect Google Cloud</h2>
       <p class="meta" style="margin:0 0 6px">So Antigravity uses your event credits instead of your personal Gmail quota. A setup script creates your project, connects your credits and turns on the Agent Platform API. It runs in your browser, on any laptop.</p>
       <ol class="steps">
-        <li><div><b>Claim your credits</b><span>Open <span id="claimLink">the credit claim link from the organisers</span>, sign in with your personal Gmail, click Claim and finish the phone verification. This creates a billing account with your credits.</span></div></li>
+        <li><div><b>Claim your credits</b><span>Open <span id="claimLink">the credit claim link from the organisers</span>, sign in with your personal Gmail, click Claim and finish the phone verification. This creates a billing account with your credits.</span>
+          <p class="meta" style="margin-top:8px"><a href="https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic">Open the GCP credits redeeming guide</a>, with screenshots of every step.</p></div></li>
         <li><div><b>Open the setup in Cloud Shell</b><span>Sign in with the Google account you'll use for Antigravity. If asked, tick "Trust repo" and click Confirm, then Authorize.</span>
           <p style="margin:12px 0 0"><a class="btn" id="shellBtn" href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2FHassanMujtaba99%2Fagy-install-page&amp;cloudshell_tutorial=cloud-setup.md&amp;show=terminal">Open in Cloud Shell</a></p></div></li>
         <li><div><b>Run the script</b><span>Paste this in the terminal at the bottom and press Enter. At the end it shows your project ID.</span><div class="cmd"><pre>bash gcp-setup.sh</pre><button type="button" class="copy" data-copy="bash gcp-setup.sh">Copy command</button></div></div></li>
@@ -119,6 +120,7 @@ footer p{margin:0 0 6px}
         <li><div><b>Pick a model</b><span>Gemini 3.8 Flash makes your credits last longest. Bigger models like Gemini 4 Carbon use them up faster.</span></div></li>
       </ol>
       <details><summary>Prefer to do it by hand?</summary><div>
+        <p class="meta" style="margin:0 0 4px">These steps follow the <a href="https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic">GCP credits redeeming guide</a>, which has screenshots.</p>
         <div class="fix"><b>1. Create a project</b><span>At <a href="https://console.cloud.google.com/projectcreate">console.cloud.google.com/projectcreate</a>, choose the billing account from your claimed credits. Note the project ID.</span></div>
         <div class="fix"><b>2. Turn on the Agent Platform API</b><span>Open <a href="https://console.cloud.google.com/apis/library/aiplatform.googleapis.com">the API page</a>, check your project is selected at the top, and click Enable.</span></div>
         <div class="fix"><b>3. Sign in</b><span>Same as step 4 above.</span></div>

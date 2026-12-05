@@ -14,6 +14,8 @@ If Cloud Shell asks you to **Authorize**, click **Authorize**.
 
 If the script says you haven't claimed your credits yet, open the claim link from the organisers in a new tab, click **Claim** and finish the phone verification, then press Enter in the terminal. Use the same Gmail account as here.
 
+The [GCP credits redeeming guide](https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic) shows every step with screenshots.
+
 ## Copy your project ID
 
 At the end you'll see a box with your **project ID**, like `agy-1202-k3x9p2`. Write it down or copy it.

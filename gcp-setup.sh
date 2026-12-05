@@ -45,6 +45,7 @@ if [ -z "$BA" ]; then
     echo "  1. Open the credit claim link from the organisers${CLAIM_URL:+: $CLAIM_URL}"
     echo "  2. Click Claim and finish the phone verification"
     echo "Claiming creates a new billing account with your credits. Then come back here."
+    echo "Step-by-step guide with screenshots: https://docs.google.com/document/u/0/d/1xCBpmkwQcLXkcUAbHoHj6OTt6h3mmhKCE5h2ruyQ5G4/mobilebasic"
     ask "Press Enter once that's done (or Ctrl+C to stop)... " >/dev/null
     pick_billing
   done
